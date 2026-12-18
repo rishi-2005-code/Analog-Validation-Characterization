@@ -1,0 +1,27 @@
+name: Reproduce analog characterization
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python analog_validation_study/characterize.py
+      - run: python opamp_characterization/characterize_opamp.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulated-characterization-results
+          path: |
+            analog_validation_study/*.csv
+            analog_validation_study/summary.json
+            opamp_characterization/*.csv
+            opamp_characterization/summary.json

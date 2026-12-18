@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+analog_validation_study/adc_samples.csv
+analog_validation_study/ldo_dc_sweep.csv
+opamp_characterization/sweep.csv

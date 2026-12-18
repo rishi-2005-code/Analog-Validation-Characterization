@@ -1,0 +1,10 @@
+{
+  "ldo_operating_points": 1020,
+  "modeled_line_regulation_mV_per_V": 1.000000000000038,
+  "modeled_load_regulation_mV_per_A": 49.999999999997996,
+  "adc_samples": 4096,
+  "adc_bits": 12,
+  "adc_lsb_mV": 0.8056640625,
+  "ideal_quantized_sine_sinad_dB": 74.01191404624788,
+  "ideal_quantized_sine_enob_bits": 12.001979077449814
+}

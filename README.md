@@ -24,3 +24,16 @@ All results are simulated using simplified behavioral models with illustrative p
 
 ## Next steps
 Compare with vendor SPICE models, then characterize real low-voltage evaluation hardware using a DMM, oscilloscope, signal generator, programmable supply and load. Add SCPI/PyVISA automation and retain physical measurements separately from simulation.
+
+## Additional analysis utilities
+
+The `analog_validation_study` modules provide reusable calculations independent of the original sweep: `adc_transfer.code_density` estimates DNL for a uniform stimulus histogram; `adc_linearity.endpoint_linearity` reports endpoint-fit INL and DNL from increasing transition levels; `ldo_efficiency.efficiency` balances input/output power; `ldo_thermal.thermal_estimate` estimates steady-state junction temperature using a supplied thermal resistance.
+
+```python
+from analog_validation_study.ldo_efficiency import efficiency
+from analog_validation_study.adc_linearity import endpoint_linearity
+print(efficiency(5, 3.3, 0.1, 0.001))
+print(endpoint_linearity([0.1, 0.2, 0.3, 0.4]))
+```
+
+These numeric examples are illustrative, not measured data. Code-density DNL assumes uniform sampling of all codes; the endpoint method does not estimate absolute gain or offset. Junction temperature depends strongly on board and mounting conditions. Run `python -m unittest discover -s tests -v` to check the utility contracts.

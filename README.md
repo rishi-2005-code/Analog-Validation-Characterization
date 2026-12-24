@@ -37,3 +37,18 @@ print(endpoint_linearity([0.1, 0.2, 0.3, 0.4]))
 ```
 
 These numeric examples are illustrative, not measured data. Code-density DNL assumes uniform sampling of all codes; the endpoint method does not estimate absolute gain or offset. Junction temperature depends strongly on board and mounting conditions. Run `python -m unittest discover -s tests -v` to check the utility contracts.
+
+### Estimate a thermal load ceiling
+
+For fixed input and output voltages, the model assigns power to the ground
+current first. The remaining budget divided by the voltage drop gives load
+current in amperes.
+
+```python
+from analog_validation_study.ldo_thermal import thermal_load_limit
+print(thermal_load_limit(5, 3.3, 0.001, 30, 50, 90))  # about 0.703 A
+```
+
+This example assumes 30 °C ambient, 50 °C/W junction-to-ambient resistance
+and a 90 °C junction target. The result covers steady-state dissipation only.
+Current ratings, dropout and transient behaviour require separate checks.
